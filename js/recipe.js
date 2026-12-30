@@ -58,7 +58,7 @@
       recipe = r;
       document.title = r.title || 'Recipe';
       document.getElementById('title').textContent = r.title || id;
-      var meta = [r.type === 'drink' ? 'Drink' : 'Food'];
+      var meta = [R.typeLabel(r.type)];
       if (r.tags && r.tags.length) meta.push(r.tags.join(', '));
       document.getElementById('meta').textContent = meta.join(' · ');
       var params = new URLSearchParams(location.search);

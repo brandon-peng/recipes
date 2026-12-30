@@ -8,6 +8,7 @@
 
   var UNITS = ['tsp', 'tbsp', 'cup', 'oz', 'fl oz', 'lb', 'g', 'kg', 'ml', 'l', 'whole', 'clove', 'can', 'pinch', 'dash'];
   var OTHER = '__other';
+  var COMMON_TAGS = ['breakfast', 'lunch', 'dinner', 'appetizer', 'soup'];
   var LAST = 3;
   var current = 0;
   var editing = null; // {file, sha} when editing an existing recipe
@@ -47,6 +48,33 @@
         : 'Token can read ' + repo.full_name + ' but may not be able to write. Check Contents: Read and write.';
     }).catch(function (e) { $('token-msg').textContent = e.message; });
   });
+
+  // ---------- tags ----------
+  function readTags() {
+    var tags = $('tags').value.split(',').map(function (t) { return t.trim().toLowerCase(); }).filter(Boolean);
+    return tags.filter(function (t, i) { return tags.indexOf(t) === i; });
+  }
+
+  // Buttons that add or remove a common tag in the text box
+  function renderTagPicks() {
+    var tags = readTags();
+    $('tag-picks').querySelectorAll('button').forEach(function (b) {
+      var on = tags.indexOf(b.textContent) !== -1;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  COMMON_TAGS.forEach(function (t) {
+    var b = el('button', { type: 'button', class: 'chip small', 'aria-pressed': 'false', text: t });
+    b.addEventListener('click', function () {
+      var tags = readTags(), i = tags.indexOf(t);
+      if (i === -1) tags.push(t); else tags.splice(i, 1);
+      $('tags').value = tags.join(', ');
+      renderTagPicks();
+    });
+    $('tag-picks').appendChild(b);
+  });
+  $('tags').addEventListener('input', renderTagPicks);
 
   // ---------- rows ----------
   function removeButton(row) {
@@ -120,9 +148,7 @@
     if (!title) errors.push('Add a recipe name.');
     var servings = Math.round(Number($('servings').value));
     if (!(servings >= 1)) errors.push('Base servings must be 1 or more.');
-    var tags = $('tags').value.split(',').map(function (t) { return t.trim().toLowerCase(); }).filter(Boolean);
-    tags = tags.filter(function (t, i) { return tags.indexOf(t) === i; });
-    return { errors: errors, title: title, type: $('type').value, servings: servings, tags: tags };
+    return { errors: errors, title: title, type: $('type').value, servings: servings, tags: readTags() };
   }
 
   function readIngredients() {
@@ -203,7 +229,7 @@
     var box = $('review');
     box.textContent = '';
     box.appendChild(el('h2', { text: r.title }));
-    var meta = [r.type === 'drink' ? 'Drink' : 'Food', 'Serves ' + r.servings];
+    var meta = [R.typeLabel(r.type), 'Serves ' + r.servings];
     if (r.tags) meta.push(r.tags.join(', '));
     box.appendChild(el('p', { class: 'meta', text: meta.join(' · ') }));
     box.appendChild(el('h3', { text: 'Ingredients' }));
@@ -336,9 +362,10 @@
   // ---------- start ----------
   function fill(r) {
     $('title').value = r.title || '';
-    $('type').value = r.type === 'drink' ? 'drink' : 'food';
+    $('type').value = r.type === 'drink' || r.type === 'dessert' ? r.type : 'food';
     $('servings').value = r.servings || 1;
     $('tags').value = (r.tags || []).join(', ');
+    renderTagPicks();
     (r.ingredients || []).forEach(function (i) { addIngredient(i); });
     (r.steps || []).forEach(function (s) { addStep(s); });
     addIngredient();

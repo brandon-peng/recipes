@@ -44,7 +44,7 @@
     $list.textContent = '';
     var shown = recipes.filter(matches);
     shown.forEach(function (r) {
-      var meta = [r.type === 'drink' ? 'Drink' : 'Food', 'Serves ' + (r.servings || '?')];
+      var meta = [R.typeLabel(r.type), 'Serves ' + (r.servings || '?')];
       var li = el('li', { class: 'card' }, [
         el('a', { href: 'recipe.html?r=' + encodeURIComponent(r.id) }, [
           el('h2', { text: r.title || r.id }),

@@ -1,6 +1,6 @@
 # Recipes
 
-A recipe site for GitHub Pages. Recipes are YAML files in `recipes/`. The homepage lists every recipe with a name search and food/drink and tag filters. The recipe page scales ingredients and step times to the servings you enter. The + button walks you through adding a recipe (name, ingredients, steps, review) and commits it to this repo through the GitHub API. Each recipe has an Edit button that opens it in the same screens.
+A recipe site for GitHub Pages. Recipes are YAML files in `recipes/`. The homepage lists every recipe with a name search and food/drink/dessert and tag filters. The recipe page scales ingredients and step times to the servings you enter. The + button walks you through adding a recipe (name, ingredients, steps, review) and commits it to this repo through the GitHub API. Each recipe has an Edit button that opens it in the same screens.
 
 Plain HTML, CSS and JavaScript. No build step.
 
@@ -55,7 +55,7 @@ The token is saved only in that browser's local storage. Do this on each device 
 ## Adding and editing recipes
 
 1. Tap **+** on any page.
-2. **Name:** the recipe name, food or drink, base servings and tags (comma separated).
+2. **Name:** the recipe name, food, drink or dessert, base servings and tags (comma separated, or tap a common tag to add it).
 3. **Ingredients:** one row each with qty, a unit from the dropdown, the ingredient and an optional note. Pick **Other…** in the dropdown to type a unit that isn't listed. Qty takes `2`, `1.5`, `3/4` or `1 1/2`.
 4. **Steps:** the text, minutes (blank for untimed steps), how the time scales, and base recipes per batch for batch steps.
 5. **Review:** check the recipe, then **Save to GitHub**. Back takes you to any earlier screen.
@@ -66,7 +66,7 @@ To change a recipe, open it and tap **Edit recipe**. Renaming it keeps the same 
 
 ```yaml
 title: Beef Stew
-type: food            # food or drink
+type: food            # food, drink or dessert
 tags: [dinner, slow cook]
 servings: 4           # the base serving count
 ingredients:

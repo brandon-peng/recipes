@@ -32,11 +32,13 @@
             <select id="type">
               <option value="food">Food</option>
               <option value="drink">Drink</option>
+              <option value="dessert">Dessert</option>
             </select>
           </label>
           <label>Base servings <input id="servings" type="number" min="1" step="1" value="4" inputmode="numeric" required></label>
         </div>
         <label>Tags <input id="tags" placeholder="dinner, slow cook"></label>
+        <div id="tag-picks" class="tag-filter" role="group" aria-label="Common tags"></div>
         <p class="hint" id="edit-hint" hidden>Changing the name keeps the same file, so links to this recipe still work.</p>
       </section>
 

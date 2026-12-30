@@ -93,6 +93,9 @@
       });
   }
 
+  var TYPES = { food: 'Food', drink: 'Drink', dessert: 'Dessert' };
+  function typeLabel(type) { return Object.prototype.hasOwnProperty.call(TYPES, type) ? TYPES[type] : TYPES.food; }
+
   function slugify(title) {
     return String(title).toLowerCase()
       .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -155,6 +158,7 @@
     listRecipeFiles: listRecipeFiles,
     loadRecipe: loadRecipe,
     parseYaml: parseYaml,
+    typeLabel: typeLabel,
     slugify: slugify,
     toBase64: toBase64,
     loadForEdit: loadForEdit,
