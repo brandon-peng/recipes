@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Add recipe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Recipes</a>
+    <nav><a href="index.html">All recipes</a></nav>
+  </header>
+
+  <main>
+    <h1 id="heading">New recipe</h1>
+    <ol class="progress" aria-label="Steps">
+      <li data-step="0">Name</li>
+      <li data-step="1">Ingredients</li>
+      <li data-step="2">Steps</li>
+      <li data-step="3">Review</li>
+    </ol>
+
+    <form id="form" novalidate>
+      <!-- 1. Name -->
+      <section class="screen" data-screen="0">
+        <label>Recipe name <input id="title" required maxlength="120" autocomplete="off"></label>
+        <div class="grid-2">
+          <label>Type
+            <select id="type">
+              <option value="food">Food</option>
+              <option value="drink">Drink</option>
+            </select>
+          </label>
+          <label>Base servings <input id="servings" type="number" min="1" step="1" value="4" inputmode="numeric" required></label>
+        </div>
+        <label>Tags <input id="tags" placeholder="dinner, slow cook"></label>
+        <p class="hint" id="edit-hint" hidden>Changing the name keeps the same file, so links to this recipe still work.</p>
+      </section>
+
+      <!-- 2. Ingredients -->
+      <section class="screen" data-screen="1" hidden>
+        <div class="ing-head" aria-hidden="true"><span>Qty</span><span>Unit</span><span>Ingredient</span><span>Note</span><span></span></div>
+        <div id="ingredients"></div>
+        <button type="button" id="add-ingredient" class="secondary">+ Ingredient</button>
+      </section>
+
+      <!-- 3. Steps -->
+      <section class="screen" data-screen="2" hidden>
+        <p class="hint">Time is in minutes. Fixed keeps the same time, size cooks longer when the recipe is bigger, batch repeats the step in batches. Leave time blank for untimed steps.</p>
+        <div id="steps"></div>
+        <button type="button" id="add-step" class="secondary">+ Step</button>
+      </section>
+
+      <!-- 4. Review -->
+      <section class="screen" data-screen="3" hidden>
+        <div id="review" class="review"></div>
+        <details class="panel">
+          <summary>YAML file</summary>
+          <pre id="preview"></pre>
+        </details>
+
+        <details id="token-box" class="panel">
+          <summary>GitHub token <span id="token-state" class="badge"></span></summary>
+          <p class="hint">Use a fine-grained token limited to this repo, with Contents: Read and write, and an expiry date. It's kept only in this browser's local storage. See the README for setup.</p>
+          <div class="row">
+            <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
+            <button type="button" id="save-token">Save</button>
+          </div>
+          <div class="row">
+            <button type="button" id="check-token" class="secondary">Check access</button>
+            <button type="button" id="forget-token" class="secondary danger">Forget token</button>
+          </div>
+          <p id="token-msg" class="status"></p>
+        </details>
+      </section>
+
+      <p id="form-msg" class="status" role="status"></p>
+      <div class="wizard-nav">
+        <button type="button" id="back" class="secondary">Back</button>
+        <button type="button" id="next">Next</button>
+        <button type="submit" id="save" hidden>Save to GitHub</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"
+          integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"
+          crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/add.js"></script>
+</body>
+</html>

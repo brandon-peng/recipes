@@ -1,0 +1,9 @@
+title: Margarita
+type: drink
+servings: 1
+ingredients:
+  - {qty: 2, unit: oz, name: tequila}
+  - {qty: 1, unit: oz, name: lime juice}
+  - {qty: 0.75, unit: oz, name: orange liqueur}
+steps:
+  - {text: Shake with ice and strain}

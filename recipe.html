@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Recipe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Recipes</a>
+    <nav><a href="add.html" class="add-btn" aria-label="Add a recipe" title="Add a recipe">+</a></nav>
+  </header>
+
+  <main id="recipe">
+    <p id="status" class="status">Loading…</p>
+    <article id="content" hidden>
+      <h1 id="title"></h1>
+      <p id="meta" class="meta"></p>
+
+      <div class="servings">
+        <label for="servings">Servings</label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Fewer servings">−</button>
+          <input id="servings" type="number" min="1" step="1" inputmode="numeric">
+          <button type="button" id="plus" aria-label="More servings">+</button>
+        </div>
+        <span id="factor" class="factor"></span>
+      </div>
+
+      <h2>Ingredients</h2>
+      <ul id="ingredients" class="ingredients"></ul>
+
+      <h2>Steps</h2>
+      <ol id="steps" class="steps"></ol>
+
+      <p class="edit-link"><a id="edit" class="button secondary" href="#">Edit recipe</a></p>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"
+          integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"
+          crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/recipe.js"></script>
+</body>
+</html>

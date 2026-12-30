@@ -1,0 +1,16 @@
+title: Beef Stew
+type: food
+tags: [dinner, slow cook]
+servings: 4
+ingredients:
+  - {qty: 2, unit: lb, name: beef chuck, note: cut in 1-inch cubes}
+  - {qty: 2, unit: tbsp, name: olive oil}
+  - {qty: 1, unit: whole, name: onion, note: diced}
+  - {qty: 3, unit: whole, name: carrots, note: sliced}
+  - {qty: 4, unit: cup, name: beef broth}
+  - {qty: 1, unit: tsp, name: salt}
+steps:
+  - {text: Brown the beef in oil, time: 4, scale: batch, per_batch: 1}
+  - {text: Add onion and cook until soft, time: 5, scale: fixed}
+  - {text: Add carrots and broth and simmer covered, time: 90, scale: size}
+  - {text: Rest before serving, time: 10, scale: fixed}
